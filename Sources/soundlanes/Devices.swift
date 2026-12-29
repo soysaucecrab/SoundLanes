@@ -4,10 +4,13 @@ import Foundation
 import RouteCore
 
 struct Devices: ParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "출력 장치 목록을 보여줍니다.")
+    static let configuration = CommandConfiguration(abstract: tr(
+        ko: "출력 장치 목록을 보여줍니다.", en: "List output devices."))
 
     func run() throws {
-        var table = Table("기본", "이름", "UID", "샘플레이트", "지연", "연결")
+        var table = Table(tr(ko: "기본", en: "Default"), tr(ko: "이름", en: "Name"), "UID",
+                          tr(ko: "샘플레이트", en: "Sample rate"), tr(ko: "지연", en: "Latency"),
+                          tr(ko: "연결", en: "Connection"))
         for device in try DeviceCatalog.outputDevices() {
             table.add(
                 device.isDefault ? "*" : "",
@@ -29,7 +32,7 @@ func formatRate(_ rate: Double) -> String {
 
 func transportName(_ type: UInt32) -> String {
     switch type {
-    case kAudioDeviceTransportTypeBuiltIn: "내장"
+    case kAudioDeviceTransportTypeBuiltIn: tr(ko: "내장", en: "Built-in")
     case kAudioDeviceTransportTypeBluetooth, kAudioDeviceTransportTypeBluetoothLE: "Bluetooth"
     case kAudioDeviceTransportTypeUSB: "USB"
     case kAudioDeviceTransportTypeHDMI: "HDMI"
@@ -37,7 +40,7 @@ func transportName(_ type: UInt32) -> String {
     case kAudioDeviceTransportTypeAirPlay: "AirPlay"
     case kAudioDeviceTransportTypeThunderbolt: "Thunderbolt"
     case kAudioDeviceTransportTypeAggregate: "Aggregate"
-    case kAudioDeviceTransportTypeVirtual: "가상"
-    default: "기타"
+    case kAudioDeviceTransportTypeVirtual: tr(ko: "가상", en: "Virtual")
+    default: tr(ko: "기타", en: "Other")
     }
 }

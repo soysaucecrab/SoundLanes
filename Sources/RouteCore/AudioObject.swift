@@ -14,7 +14,10 @@ public struct CoreAudioError: Error, CustomStringConvertible, Sendable {
     /// Four-character form such as `'!obj'`, or the decimal value when it is not printable.
     public var code: String { fourCharCode(status) }
 
-    public var description: String { "Core Audio 오류: \(operation) 실패 (\(code), \(status))" }
+    public var description: String {
+        tr(ko: "Core Audio 오류: \(operation) 실패 (\(code), \(status))",
+           en: "Core Audio error: \(operation) failed (\(code), \(status))")
+    }
 }
 
 /// Formats an `OSStatus`/`FourCharCode` as `'abcd'` when all four bytes are printable ASCII.

@@ -9,7 +9,7 @@ macOS only has one output for everything. SoundLanes sits in the menu bar and le
 
 <img src="docs/media/menu.png" width="330" alt="SoundLanes menu: Chrome to AirPods Pro, Music to Studio Display, Slack at 35% on the default output, Podcasts playing">
 
-The interface is in Korean.
+The interface is in English and Korean. It follows your Mac's language settings.
 
 ## Requirements
 
@@ -46,7 +46,7 @@ The first time an app is routed, macOS asks whether SoundLanes can record system
 
 ## Usage
 
-Click the speaker icon in the menu bar. Apps that are playing show up in the list, and each has a device menu and a volume slider. Choosing a device takes effect right away; **기본 출력** (default output) puts the app back. Apps you've set stay at the top, and **조용한 앱도 보기** shows the ones that are open but quiet.
+Click the speaker icon in the menu bar. Apps that are playing show up in the list, and each has a device menu and a volume slider. Choosing a device takes effect right away; **Default Output** puts the app back. Apps you've set stay at the top, and **Show Quiet Apps** shows the ones that are open but quiet.
 
 Settings live in `~/Library/Application Support/SoundLanes/routes.json`.
 
@@ -90,7 +90,7 @@ The video player thinks it's playing on the default output and times the picture
 
 ### An app built on WKWebView doesn't move
 
-Its sound comes from a WebKit process that macOS starts for it, not from the app itself. SoundLanes finds which app that process belongs to with a private macOS function (`responsibility_get_pid_responsible_for_pid`). If a future macOS removes it, those apps show up as **Safari 및 WebKit 앱** instead and can only be moved together.
+Its sound comes from a WebKit process that macOS starts for it, not from the app itself. SoundLanes finds which app that process belongs to with a private macOS function (`responsibility_get_pid_responsible_for_pid`). If a future macOS removes it, those apps show up as **Safari and WebKit apps** instead and can only be moved together.
 
 ### People on a call hear an echo
 
@@ -113,7 +113,7 @@ There are no dependencies other than [swift-argument-parser](https://github.com/
 swift build
 swift test
 scripts/bundle-app.sh debug                                     # build/SoundLanes.app
-open -n build/SoundLanes.app --args --demo --capture-menu /tmp/menu.png   # the screenshot above
+open -n build/SoundLanes.app --args --demo --capture-menu /tmp/menu.png -AppleLanguages '(en)'   # the screenshot above
 Tools/RouteCheck/run.sh                                         # routing check with a quiet test tone (app must be running)
 ```
 

@@ -41,7 +41,7 @@ final class AppModel {
     private var eventsTask: Task<Void, Never>?
     private let notifier = Notifier()
     private let log = Logger(subsystem: "com.zinu.soundlanes", category: "App")
-    private static let ownerName = "SoundLanes 앱"
+    private static let ownerName = tr(ko: "SoundLanes 앱", en: "SoundLanes app")
 
     var isRouting: Bool { statuses.values.contains { $0.phase == .running } }
     var runningCount: Int { statuses.values.filter { $0.phase == .running }.count }
@@ -56,7 +56,7 @@ final class AppModel {
         guard mode != .active else { return }
         do {
             guard let lock = try InstanceLock.acquire(owner: Self.ownerName) else {
-                mode = .blocked(owner: InstanceLock.currentOwner() ?? "다른 프로세스")
+                mode = .blocked(owner: InstanceLock.currentOwner() ?? tr(ko: "다른 프로세스", en: "Another process"))
                 return
             }
             self.lock = lock

@@ -16,7 +16,7 @@ public struct DeviceRef: Codable, Hashable, Sendable {
     public var isFollowDefault: Bool { uid == DeviceRef.followDefault.uid }
 
     /// Name for UI and CLI output.
-    public var displayName: String { isFollowDefault ? "기본 출력" : name }
+    public var displayName: String { isFollowDefault ? tr(ko: "기본 출력", en: "Default output") : name }
 }
 
 /// One saved route: an app (and its helpers) → a device (SPEC §8).
@@ -87,9 +87,14 @@ public enum ConfigError: Error, CustomStringConvertible, Sendable {
 
     public var description: String {
         switch self {
-        case .duplicateApp(let id): "설정에 같은 앱(\(id))의 규칙이 여러 개 있습니다. 앱마다 규칙은 하나만 둘 수 있습니다."
-        case .readOnly(let version): "설정 파일 버전(\(version))을 알 수 없어 읽기 전용으로 열었습니다. 저장하지 않습니다."
-        case .unreadable(let reason): "설정 파일을 읽을 수 없습니다: \(reason)"
+        case .duplicateApp(let id):
+            tr(ko: "설정에 같은 앱(\(id))의 규칙이 여러 개 있습니다. 앱마다 규칙은 하나만 둘 수 있습니다.",
+               en: "The settings have more than one rule for the same app (\(id)). Each app can have only one rule.")
+        case .readOnly(let version):
+            tr(ko: "설정 파일 버전(\(version))을 알 수 없어 읽기 전용으로 열었습니다. 저장하지 않습니다.",
+               en: "The settings file has an unknown version (\(version)), so it was opened read-only. Changes won't be saved.")
+        case .unreadable(let reason):
+            tr(ko: "설정 파일을 읽을 수 없습니다: \(reason)", en: "Can't read the settings file: \(reason)")
         }
     }
 }

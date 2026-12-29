@@ -9,6 +9,7 @@ cd "${0:A:h}/.."
 
 identity=${SOUNDLANES_SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk -F'"' '/Developer ID Application/ { print $2; exit }')}
 if [[ -z "$identity" ]]; then
+  echo "Error: no Developer ID Application certificate. Get one from the Apple Developer Program and install it in your keychain." >&2
   echo "오류: Developer ID Application 인증서가 없습니다. Apple Developer Program에서 발급받아 키체인에 설치하세요." >&2
   exit 1
 fi
@@ -24,4 +25,4 @@ xcrun stapler staple "$app"
 spctl --assess --type execute --verbose "$app"
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"   # re-zip with the stapled ticket
-echo "배포 파일: $zip"
+echo "Ready to distribute / 배포 파일: $zip"

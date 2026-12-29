@@ -21,7 +21,7 @@ swift run soundlanes devices         # 실행 예
 scripts/bundle-app.sh [debug|release]   # build/SoundLanes.app 생성 + 개발 인증서 서명
 open build/SoundLanes.app            # 앱 실행 (반드시 open으로: 권한이 앱에 귀속됨)
 open -n build/SoundLanes.app --args --capture-menu /tmp/menu.png   # 메뉴 화면을 PNG로 저장 후 종료 (UI 확인용)
-open -n build/SoundLanes.app --args --demo --capture-menu "$PWD/docs/media/menu.png"   # README 스크린샷 (예시 데이터, 라우팅 안 함)
+open -n build/SoundLanes.app --args --demo --capture-menu "$PWD/docs/media/menu.png" -AppleLanguages '(en)'   # README 스크린샷 (예시 데이터, 라우팅 안 함). 한국어 화면은 '(ko)'
 Tools/RouteCheck/run.sh [deviceUID]  # 앱 실행 중에: −60 dBFS 테스트 톤으로 라우팅을 측정 (S1, S3)
 /usr/bin/log stream --predicate 'subsystem == "com.zinu.soundlanes"' --level info   # 로그 확인 (zsh 내장 `log`와 겹치므로 전체 경로)
 ```
@@ -46,7 +46,8 @@ Tools/RouteCheck/run.sh [deviceUID]  # 앱 실행 중에: −60 dBFS 테스트 �
   정리는 `AppModel.detachForShutdown()`으로 MainActor 밖에서 하고, `reply`는 `CFRunLoopPerformBlock`으로 보낸다.
 - 화면 전체를 캡처하지 않는다 (사용자 화면에 개인 내용이 있을 수 있다). UI 확인은 `--capture-menu`로 앱 창만 그린다.
 - `RouteEngine`은 `AudioSystem` 프로토콜에만 의존한다. 테스트는 가짜 구현으로 하고, 실제 오디오 장치가 필요한 테스트는 만들지 않는다.
-- 사용자 메시지(CLI 출력, 오류)는 한국어, 코드·식별자·로그는 영어.
+- 사용자 메시지(UI, CLI 출력, 오류)는 `tr(ko:en:)`(`Localization.swift`)로 한국어와 영어를 함께 쓴다. 코드·식별자·로그는 영어.
+  권한 요청 문구는 `Resources/{en,ko}.lproj/InfoPlist.strings`에 있다.
 - 외부 의존성은 `swift-argument-parser`만 허용한다. 추가가 필요하면 먼저 사용자에게 묻는다.
 
 ## 검증

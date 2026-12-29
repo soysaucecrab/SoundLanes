@@ -28,8 +28,8 @@ check() {  # $1 = label
 }
 
 $cli add $app $device >/dev/null
-check "[S1] 테스트 프로세스 → $device"
-check "[S3] 프로세스를 다시 실행"
+check "[S1] Test process / 테스트 프로세스 → $device"
+check "[S3] Process relaunched / 프로세스를 다시 실행"
 sleep 1
-echo "[대기] 프로세스 종료 후: $($cli status | awk -v app=$app '$1 == app')"
+echo "[Idle / 대기] After the process quit / 프로세스 종료 후: $($cli status | awk -v app=$app '$1 == app')"
 $cli remove $app >/dev/null

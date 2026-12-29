@@ -1,4 +1,5 @@
 import Observation
+import RouteCore
 import ServiceManagement
 
 /// "Launch at login" via `SMAppService` (SPEC §11 M3).
@@ -17,7 +18,8 @@ final class LoginItem {
                 try SMAppService.mainApp.unregister()
             }
         } catch {
-            message = "로그인 항목을 바꾸지 못했습니다: \(error.localizedDescription)"
+            message = tr(ko: "로그인 항목을 바꾸지 못했습니다: \(error.localizedDescription)",
+                         en: "Couldn't change the login item: \(error.localizedDescription)")
             isEnabled = SMAppService.mainApp.status == .enabled
             return
         }
@@ -28,7 +30,8 @@ final class LoginItem {
 
     private func updateMessage() {
         message = SMAppService.mainApp.status == .requiresApproval
-            ? "시스템 설정 > 일반 > 로그인 항목에서 SoundLanes를 허용해 주세요."
+            ? tr(ko: "시스템 설정 > 일반 > 로그인 항목에서 SoundLanes를 허용해 주세요.",
+                 en: "Allow SoundLanes in System Settings > General > Login Items & Extensions.")
             : nil
     }
 }

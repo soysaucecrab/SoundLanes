@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.zinu.soundlanes</string>
 	<key>CFBundleIconFile</key>
@@ -23,8 +25,8 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>지정한 앱의 소리를 선택한 출력 장치로 보내려면 오디오 캡처 권한이 필요합니다.</string>
+	<string>SoundLanes needs to capture audio to send an app's sound to the output device you choose.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>AirPods처럼 마이크가 달린 장치로 소리를 보낼 때 macOS가 이 권한을 확인합니다. SoundLanes는 마이크 소리를 사용하지 않습니다.</string>
+	<string>macOS checks this permission when sound goes to a device with a microphone, such as AirPods. SoundLanes doesn't use microphone audio.</string>
 </dict>
 </plist>

@@ -10,9 +10,12 @@ public enum RouteError: Error, CustomStringConvertible, Sendable {
 
     public var description: String {
         switch self {
-        case .unsupportedTapFormat(let format): "지원하지 않는 탭 포맷입니다: \(format)"
-        case .unsupportedOutputFormat(let format): "지원하지 않는 출력 장치 포맷입니다: \(format)"
-        case .deviceNotFound(let uid): "출력 장치를 찾을 수 없습니다: \(uid)"
+        case .unsupportedTapFormat(let format):
+            tr(ko: "지원하지 않는 탭 포맷입니다: \(format)", en: "Unsupported tap format: \(format)")
+        case .unsupportedOutputFormat(let format):
+            tr(ko: "지원하지 않는 출력 장치 포맷입니다: \(format)", en: "Unsupported output device format: \(format)")
+        case .deviceNotFound(let uid):
+            tr(ko: "출력 장치를 찾을 수 없습니다: \(uid)", en: "Output device not found: \(uid)")
         }
     }
 }

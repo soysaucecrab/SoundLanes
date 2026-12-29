@@ -22,7 +22,8 @@ struct MenuView: View {
             case .blocked(let owner):
                 blocked(owner)
             case .failed(let message):
-                NoticeRow(symbol: "exclamationmark.triangle", color: .red, text: "시작하지 못했습니다. \(message)")
+                NoticeRow(symbol: "exclamationmark.triangle", color: .red,
+                          text: tr(ko: "시작하지 못했습니다. \(message)", en: "Couldn't start. \(message)"))
             case .active:
                 content
             }
@@ -54,7 +55,7 @@ struct MenuView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("SoundLanes").font(.system(size: 13, weight: .semibold))
             if let device = model.defaultDevice {
-                Text("기본 출력: \(device.name)")
+                Text(tr(ko: "기본 출력: \(device.name)", en: "Default output: \(device.name)"))
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -71,19 +72,22 @@ struct MenuView: View {
 
         if model.needsPermission {
             NoticeRow(symbol: "exclamationmark.triangle", color: .orange,
-                      text: "오디오 녹음 권한이 없어 소리를 옮기지 못하고 있습니다.",
-                      action: ("시스템 설정 열기…", {
+                      text: tr(ko: "오디오 녹음 권한이 없어 소리를 옮기지 못하고 있습니다.",
+                               en: "SoundLanes can't move sound without audio recording permission."),
+                      action: (tr(ko: "시스템 설정 열기…", en: "Open System Settings…"), {
                           NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
                       }))
         }
         if model.isReadOnly {
-            NoticeRow(symbol: "lock", color: .secondary, text: "설정 파일 버전을 알 수 없어 변경 내용을 저장하지 않습니다.")
+            NoticeRow(symbol: "lock", color: .secondary,
+                      text: tr(ko: "설정 파일 버전을 알 수 없어 변경 내용을 저장하지 않습니다.",
+                               en: "The settings file has an unknown version, so changes won't be saved."))
         }
         if let error = model.lastError {
             NoticeRow(symbol: "exclamationmark.triangle", color: .red, text: error)
         }
         if items.isEmpty {
-            Text("소리를 내는 앱이 없습니다")
+            Text(tr(ko: "소리를 내는 앱이 없습니다", en: "No apps are playing sound"))
                 .font(.system(size: 13))
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
@@ -91,16 +95,17 @@ struct MenuView: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    section("설정한 앱", routed)
-                    section("재생 중", playing)
-                    section("조용한 앱", others)
+                    section(tr(ko: "설정한 앱", en: "Configured Apps"), routed)
+                    section(tr(ko: "재생 중", en: "Playing"), playing)
+                    section(tr(ko: "조용한 앱", en: "Quiet Apps"), others)
                 }
             }
             .frame(maxHeight: 520)
             .fixedSize(horizontal: false, vertical: true)
         }
         if model.hiddenAppCount > 0 || model.showAllApps {
-            MenuItem(model.showAllApps ? "조용한 앱도 보기" : "조용한 앱도 보기 (\(model.hiddenAppCount))",
+            let title = tr(ko: "조용한 앱도 보기", en: "Show Quiet Apps")
+            MenuItem(model.showAllApps ? title : "\(title) (\(model.hiddenAppCount))",
                      checked: model.showAllApps) {
                 model.showAllApps.toggle()
             }
@@ -126,21 +131,22 @@ struct MenuView: View {
     private func blocked(_ owner: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             NoticeRow(symbol: "terminal", color: .secondary,
-                      text: "\(owner)이(가) 이미 라우팅을 적용 중입니다. 그쪽을 종료한 뒤 다시 시도하세요.")
-            MenuItem("다시 시도", checked: false) { Task { await model.retry() } }
+                      text: tr(ko: "\(owner)이(가) 이미 라우팅을 적용 중입니다. 그쪽을 종료한 뒤 다시 시도하세요.",
+                               en: "\(owner) is already routing audio. Quit it, then try again."))
+            MenuItem(tr(ko: "다시 시도", en: "Try Again"), checked: false) { Task { await model.retry() } }
         }
     }
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 0) {
-            MenuItem("로그인 시 실행", checked: loginItem.isEnabled) {
+            MenuItem(tr(ko: "로그인 시 실행", en: "Open at Login"), checked: loginItem.isEnabled) {
                 loginItem.setEnabled(!loginItem.isEnabled)
             }
             .help(loginItem.message ?? "")
-            MenuItem("설정 폴더 열기…", checked: false) {
+            MenuItem(tr(ko: "설정 폴더 열기…", en: "Open Settings Folder…"), checked: false) {
                 NSWorkspace.shared.open(ConfigStore.defaultDirectory)
             }
-            MenuItem("SoundLanes 종료", checked: false, shortcut: "⌘Q") {
+            MenuItem(tr(ko: "SoundLanes 종료", en: "Quit SoundLanes"), checked: false, shortcut: "⌘Q") {
                 NSApplication.shared.terminate(nil)
             }
             .keyboardShortcut("q")
@@ -192,7 +198,7 @@ private struct AppRow: View {
                             dragVolume = nil
                         })
                         .controlSize(.small)
-                        .help("음량 \(Int((volume * 100).rounded()))%")
+                        .help(tr(ko: "음량", en: "Volume") + " \(Int((volume * 100).rounded()))%")
                 }
                 .padding(.leading, 28)
             }
@@ -219,13 +225,17 @@ private struct AppRow: View {
         switch status?.phase ?? .noProcesses {
         case .running:
             if let extra = status?.extraLatencyMilliseconds, extra >= 50 {
-                return ("기본 출력보다 \(Int(extra.rounded())) ms 늦게 들립니다", false)
+                let delay = Int(extra.rounded())
+                return (tr(ko: "기본 출력보다 \(delay) ms 늦게 들립니다", en: "Plays \(delay) ms later than the default output"), false)
             }
             return nil
-        case .deviceMissing: return ("\(rule.device.displayName) 연결 대기 중. 지금은 기본 출력으로 나갑니다", false)
+        case .deviceMissing:
+            return (tr(ko: "\(rule.device.displayName) 연결 대기 중. 지금은 기본 출력으로 나갑니다",
+                       en: "Waiting for \(rule.device.displayName). Playing on the default output for now"), false)
         case .deviceIsDefault, .noProcesses, .disabled: return nil
-        case .failed: return ("옮기지 못했습니다. 잠시 후 다시 시도합니다", true)
-        case .noPermission: return ("오디오 녹음 권한이 필요합니다", true)
+        case .failed:
+            return (tr(ko: "옮기지 못했습니다. 잠시 후 다시 시도합니다", en: "Couldn't move the sound. Trying again shortly"), true)
+        case .noPermission: return (tr(ko: "오디오 녹음 권한이 필요합니다", en: "Audio recording permission needed"), true)
         }
     }
 
@@ -254,13 +264,14 @@ private struct DevicePicker: View {
             get: { rule?.device.uid ?? Self.followDefault },
             set: { model.setDevice($0 == Self.followDefault ? nil : $0, for: item) })
         ) {
-            Text("기본 출력").tag(Self.followDefault)
+            Text(tr(ko: "기본 출력", en: "Default Output")).tag(Self.followDefault)
             Divider()
             ForEach(model.devices, id: \.uid) { device in
                 Label(device.name, systemImage: DeviceSymbol.name(for: device)).tag(device.uid)
             }
             if let rule, !rule.device.isFollowDefault, model.device(uid: rule.device.uid) == nil {
-                Label("\(rule.device.name) (연결 안 됨)", systemImage: "speaker.slash").tag(rule.device.uid)
+                Label("\(rule.device.name) (\(tr(ko: "연결 안 됨", en: "not connected")))", systemImage: "speaker.slash")
+                    .tag(rule.device.uid)
             }
         }
         .labelsHidden()

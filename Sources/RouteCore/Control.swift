@@ -24,7 +24,7 @@ public final class InstanceLock: Sendable {
         return InstanceLock(descriptor: descriptor)
     }
 
-    /// Who holds the lock, e.g. "SoundLanes 앱 1234". Best effort.
+    /// Who holds the lock, e.g. "SoundLanes app 1234". Best effort.
     public static func currentOwner(at url: URL = defaultURL) -> String? {
         (try? String(contentsOf: url, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -72,8 +72,12 @@ public enum ControlError: Error, CustomStringConvertible, Sendable {
 
     public var description: String {
         switch self {
-        case .notRunning: "실행 중인 SoundLanes(앱 또는 soundlanes run)가 없습니다."
-        case .io(let detail): "실행 중인 인스턴스와 통신하지 못했습니다: \(detail)"
+        case .notRunning:
+            tr(ko: "실행 중인 SoundLanes(앱 또는 soundlanes run)가 없습니다.",
+               en: "SoundLanes isn't running (neither the app nor soundlanes run).")
+        case .io(let detail):
+            tr(ko: "실행 중인 인스턴스와 통신하지 못했습니다: \(detail)",
+               en: "Couldn't communicate with the running instance: \(detail)")
         }
     }
 }

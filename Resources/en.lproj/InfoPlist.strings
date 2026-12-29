@@ -1,0 +1,2 @@
+"NSAudioCaptureUsageDescription" = "SoundLanes needs to capture audio to send an app's sound to the output device you choose.";
+"NSMicrophoneUsageDescription" = "macOS checks this permission when sound goes to a device with a microphone, such as AirPods. SoundLanes doesn't use microphone audio.";

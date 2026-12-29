@@ -91,16 +91,18 @@ public enum AppPresets {
     public static func warning(for rule: AppRule) -> String? {
         let ids = ([rule.bundleID] + rule.extraBundleIDs).map { $0.lowercased() }
         if ids.contains(webKitGPU.lowercased()) {
-            return "모든 앱의 WebKit 소리 프로세스를 함께 옮기는 규칙이라 다른 WebKit 앱의 소리도 함께 라우팅됩니다."
+            return tr(ko: "모든 앱의 WebKit 소리 프로세스를 함께 옮기는 규칙이라 다른 WebKit 앱의 소리도 함께 라우팅됩니다.",
+                      en: "This rule moves the WebKit audio process of every app, so other WebKit apps are routed too.")
         }
         if callApps.contains(where: { $0.lowercased() == rule.bundleID.lowercased() }) {
-            return "통화 앱은 출력 장치를 기준으로 에코를 제거하므로 라우팅하면 상대방에게 에코가 들릴 수 있습니다."
+            return tr(ko: "통화 앱은 출력 장치를 기준으로 에코를 제거하므로 라우팅하면 상대방에게 에코가 들릴 수 있습니다.",
+                      en: "Call apps cancel echo based on the output device, so others on the call may hear an echo if you route this app.")
         }
         return nil
     }
 
     /// Friendlier name for processes that are not apps themselves.
     public static func displayName(for bundleID: String) -> String? {
-        bundleID == webKitGPU ? "Safari 및 WebKit 앱" : nil
+        bundleID == webKitGPU ? tr(ko: "Safari 및 WebKit 앱", en: "Safari and WebKit apps") : nil
     }
 }

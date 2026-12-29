@@ -1,0 +1,2 @@
+"NSAudioCaptureUsageDescription" = "지정한 앱의 소리를 선택한 출력 장치로 보내려면 오디오 캡처 권한이 필요합니다.";
+"NSMicrophoneUsageDescription" = "AirPods처럼 마이크가 달린 장치로 소리를 보낼 때 macOS가 이 권한을 확인합니다. SoundLanes는 마이크 소리를 사용하지 않습니다.";

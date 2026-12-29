@@ -11,6 +11,6 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>지정한 앱의 소리를 선택한 출력 장치로 보내려면 오디오 캡처 권한이 필요합니다.</string>
+	<string>SoundLanes needs to capture audio to send an app's sound to the output device you choose. / 지정한 앱의 소리를 선택한 출력 장치로 보내려면 오디오 캡처 권한이 필요합니다.</string>
 </dict>
 </plist>

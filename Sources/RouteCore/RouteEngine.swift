@@ -13,16 +13,16 @@ public struct RouteStatus: Codable, Hashable, Sendable, Identifiable {
         /// IO never started: the HAL refuses to read the tap without audio-capture permission (SPEC §3.4).
         case noPermission
 
-        /// Short Korean label for UI and CLI.
+        /// Short label for UI and CLI.
         public var label: String {
             switch self {
-            case .disabled: "꺼짐"
-            case .deviceMissing: "장치 연결 안 됨"
-            case .deviceIsDefault: "기본 출력과 같음"
-            case .noProcesses: "재생 대기"
-            case .running: "라우팅 중"
-            case .failed: "실패"
-            case .noPermission: "권한 없음"
+            case .disabled: tr(ko: "꺼짐", en: "Off")
+            case .deviceMissing: tr(ko: "장치 연결 안 됨", en: "Device not connected")
+            case .deviceIsDefault: tr(ko: "기본 출력과 같음", en: "Same as default output")
+            case .noProcesses: tr(ko: "재생 대기", en: "Waiting for sound")
+            case .running: tr(ko: "라우팅 중", en: "Routing")
+            case .failed: tr(ko: "실패", en: "Failed")
+            case .noPermission: tr(ko: "권한 없음", en: "No permission")
             }
         }
     }
